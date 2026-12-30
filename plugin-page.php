@@ -4,7 +4,7 @@ if (!isset($_SESSION['user_id'])) { header('Location: ../../login.php'); exit; }
 require_once __DIR__ . '/../../backend/db.php';
 require_once __DIR__ . '/../../backend/db_init.php';
 require_once __DIR__ . '/registry.php';
-ensurePersonalPluginTables($mysqli);
+ensurePersonalPluginTables($mysqli, $feature);
 sycsRequireExtension($mysqli, (int)$_SESSION['user_id'], $feature);
 $userId = (int)$_SESSION['user_id'];
 $_SESSION['personal_plugin_token'] ??= bin2hex(random_bytes(32));
